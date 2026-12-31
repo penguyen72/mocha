@@ -36,10 +36,10 @@ describe("RsvpDialog", () => {
 
   it("asks yes or no first, before any names", () => {
     renderForm();
-    expect(screen.getByText(/One reply covers everyone in your party/)).toBeInTheDocument();
+    expect(screen.getByText(/One person can RSVP for the whole family/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Joyfully accepts", hidden: true })).toBeInTheDocument();
     expect(screen.queryByRole("textbox", { name: "First name", hidden: true })).not.toBeInTheDocument();
-    expect(screen.queryByText("How many people in your party?")).not.toBeInTheDocument();
+    expect(screen.queryByText("How many people in your family are coming?")).not.toBeInTheDocument();
   });
 
   it("asks for an answer and a name before sending", async () => {
@@ -64,7 +64,7 @@ describe("RsvpDialog", () => {
     renderForm();
 
     await user.click(screen.getByRole("button", { name: "Joyfully accepts", hidden: true }));
-    expect(screen.getByText("How many people in your party?")).toBeInTheDocument();
+    expect(screen.getByText("How many people in your family are coming?")).toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Your name", hidden: true })).toBeInTheDocument();
     expect(screen.queryByRole("group", { name: "Guest 2", hidden: true })).not.toBeInTheDocument();
 
@@ -115,7 +115,7 @@ describe("RsvpDialog", () => {
     await user.click(screen.getByRole("button", { name: "Joyfully accepts", hidden: true }));
     await user.click(screen.getByRole("button", { name: "More guests", hidden: true }));
     await user.click(screen.getByRole("button", { name: "Regretfully declines", hidden: true }));
-    expect(screen.queryByText("How many people in your party?")).not.toBeInTheDocument();
+    expect(screen.queryByText("How many people in your family are coming?")).not.toBeInTheDocument();
     expect(screen.queryByRole("group", { name: "Guest 2", hidden: true })).not.toBeInTheDocument();
 
     await user.type(screen.getByRole("textbox", { name: "First name", hidden: true }), "Bo");

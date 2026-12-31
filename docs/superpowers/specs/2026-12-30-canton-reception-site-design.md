@@ -29,7 +29,7 @@ One long page, no tabs or hidden sections, max width 520 px, centered on larger 
 
 1. Sticky header: P & L monogram, outlined RSVP button, English | Tiếng Việt switch.
 2. RSVP hero (blush): names, date, link to the other language, white RSVP card with the deadline,
-   "please reply once for everyone in your party", the main RSVP button and days left to reply.
+   "one person can RSVP for the whole family", the main RSVP button and days left to reply.
 3. Families (white): both names with "Son of / Daughter of" (Nhà Trai / Nhà Gái with Ông / Bà in
    Vietnamese) and parents.
 4. The reception (tint): date and time with a countdown and Add to calendar, venue with Google and
@@ -53,7 +53,7 @@ the right language on the first paint.
 
 - All RSVP buttons open one native `<dialog>` form (client component; the rest of the page stays
   server-rendered).
-- Order: attending yes/no first; if yes, "How many people in your party?" (1–10), then one name row
+- Order: attending yes/no first; if yes, "How many people in your family are coming?" (1–10), then one name row
   per person (first row "Your name", then Guest 2, 3…; family name first in Vietnamese); if no, only
   the replier's name. Then optional phone or email, optional message, and a hidden honeypot field.
 - `/api/rsvp` validates and caps everything (`src/lib/rsvp.ts`), silently accepts honeypot
