@@ -138,8 +138,8 @@ const en: SiteCopy = {
   ],
   attireTitle: "What to wear",
   attireKind: "Formal attire",
-  attireText: "Wear any color you like. We only ask that you avoid white and cream.",
-  attireNo: "Please avoid",
+  attireText: "Every color is warmly welcome. We kindly ask that you refrain from wearing white or cream.",
+  attireNo: "Kindly avoid",
   attireAvoid: [
     { name: "White", color: "#FFFFFF" },
     { name: "Cream", color: "#F3EAD8" },
@@ -225,8 +225,8 @@ const vi: SiteCopy = {
   ],
   attireTitle: "Trang phục",
   attireKind: "Trang phục trang trọng",
-  attireText: "Quý khách có thể mặc màu tùy thích, xin vui lòng tránh màu trắng và màu kem.",
-  attireNo: "Xin tránh",
+  attireText: "Mọi màu sắc đều được trân trọng đón nhận. Kính mong quý khách vui lòng tránh trang phục màu trắng hoặc màu kem.",
+  attireNo: "Xin vui lòng tránh",
   attireAvoid: [
     { name: "Trắng", color: "#FFFFFF" },
     { name: "Kem", color: "#F3EAD8" },

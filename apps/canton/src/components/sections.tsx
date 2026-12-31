@@ -183,7 +183,7 @@ export function Attire({ copy }: { copy: SiteCopy }) {
         {copy.attireTitle}
       </h2>
       <p className="mt-4 mb-0 text-xs font-medium tracking-[0.24em] uppercase text-plum">{copy.attireKind}</p>
-      <p className="mx-auto mt-2.5 mb-0 max-w-[320px] text-[15px] leading-relaxed">{copy.attireText}</p>
+      <p className="mx-auto mt-2.5 mb-0 max-w-[320px] text-[15px] leading-relaxed text-balance">{copy.attireText}</p>
       <div className="mt-6 flex flex-col items-center gap-3">
         <p className="m-0 text-xs font-medium tracking-[0.18em] uppercase text-plum">{copy.attireNo}</p>
         <ul className="m-0 flex list-none justify-center gap-6 p-0">
