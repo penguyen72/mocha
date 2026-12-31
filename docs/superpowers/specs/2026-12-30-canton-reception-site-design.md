@@ -53,9 +53,9 @@ the right language on the first paint.
 
 - All RSVP buttons open one native `<dialog>` form (client component; the rest of the page stays
   server-rendered).
-- Fields: name (two boxes; family name first in Vietnamese), attending yes/no, party size 1–10
-  with a first/last name row per extra guest, optional phone or email, optional message, and a
-  hidden honeypot field.
+- Order: attending yes/no first; if yes, "How many people in your party?" (1–10), then one name row
+  per person (first row "Your name", then Guest 2, 3…; family name first in Vietnamese); if no, only
+  the replier's name. Then optional phone or email, optional message, and a hidden honeypot field.
 - `/api/rsvp` validates and caps everything (`src/lib/rsvp.ts`), silently accepts honeypot
   submissions without saving them, and forwards clean replies with a shared secret to an Apps
   Script web app that appends a row to the couple's Google Sheet. The script rejects requests

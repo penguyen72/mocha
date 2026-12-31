@@ -153,7 +153,7 @@ const en: SiteCopy = {
     title: "RSVP",
     closeLabel: "Close",
     intro:
-      "Kindly let us know if you can join us by September 1, 2027. One reply covers everyone in your party: tap “Joyfully accepts” to add each person who is coming, kids included.",
+      "Kindly let us know if you can join us by September 1, 2027. One reply covers everyone in your party.",
     nameLabel: "Your name",
     firstName: "First name",
     lastName: "Last name",
@@ -162,7 +162,7 @@ const en: SiteCopy = {
     yes: "Joyfully accepts",
     no: "Regretfully declines",
     countLabel: "How many people in your party?",
-    countHelp: "Count everyone in your party who is coming, including you and any kids, and add each person’s name below.",
+    countHelp: "Count everyone who is coming, including you and any kids. Then add each person’s name below.",
     fewer: "Fewer guests",
     more: "More guests",
     guest: "Guest",
@@ -170,7 +170,7 @@ const en: SiteCopy = {
     contactPlaceholder: "In case we need to reach you",
     optional: "(optional)",
     messageLabel: "A message for Peyton & Liane",
-    missingFields: "Please add your name and let us know if you can come.",
+    missingFields: "Please let us know if you can come and add your name.",
     sendFailed:
       "Sorry, your RSVP didn’t go through. Please try again, or reach out to Peyton, Liane, or our parents.",
     send: "Send RSVP",
@@ -237,7 +237,7 @@ const vi: SiteCopy = {
     title: "Xác Nhận Tham Dự",
     closeLabel: "Đóng",
     intro:
-      "Vui lòng cho chúng tôi biết quý khách có thể đến dự hay không trước ngày 1 tháng 9 năm 2027. Quý khách có thể xác nhận cho cả gia đình trong một lần: chọn “Rất vui được đến dự” để thêm những người đi cùng, kể cả trẻ em.",
+      "Vui lòng cho chúng tôi biết quý khách có thể đến dự hay không trước ngày 1 tháng 9 năm 2027. Quý khách chỉ cần xác nhận một lần cho cả gia đình.",
     nameLabel: "Họ và tên của quý khách",
     firstName: "Tên",
     lastName: "Họ",
@@ -246,7 +246,7 @@ const vi: SiteCopy = {
     yes: "Rất vui được đến dự",
     no: "Rất tiếc không thể đến",
     countLabel: "Gia đình quý khách có bao nhiêu người đến dự?",
-    countHelp: "Xin tính cả quý khách và tất cả những người đi cùng, kể cả trẻ em, và ghi họ tên từng người bên dưới.",
+    countHelp: "Xin tính cả quý khách và tất cả những người đi cùng, kể cả trẻ em. Sau đó ghi họ tên từng người bên dưới.",
     fewer: "Bớt một khách",
     more: "Thêm một khách",
     guest: "Khách thứ",
@@ -254,7 +254,7 @@ const vi: SiteCopy = {
     contactPlaceholder: "Để chúng tôi liên lạc khi cần",
     optional: "(không bắt buộc)",
     messageLabel: "Lời nhắn gửi Peyton & Liane",
-    missingFields: "Vui lòng điền họ tên và cho biết quý khách có đến dự không.",
+    missingFields: "Vui lòng cho biết quý khách có đến dự không và điền họ tên.",
     sendFailed:
       "Xin lỗi, chưa gửi được xác nhận. Vui lòng thử lại, hoặc liên lạc với Peyton, Liane hoặc bố mẹ hai bên.",
     send: "Gửi xác nhận",

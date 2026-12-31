@@ -16,31 +16,32 @@ const inputClass =
   "block min-h-[50px] w-full rounded-xl border border-field bg-white px-3.5 text-base text-[#4f3a3f] placeholder:text-ink-soft focus:border-plum focus:outline-2 focus:outline-offset-1 focus:outline-plum/30";
 const labelClass = "text-sm font-medium text-plum";
 
-const emptyGuest = (): GuestName => ({ firstName: "", lastName: "" });
+const emptyPerson = (): GuestName => ({ firstName: "", lastName: "" });
 
-/** The full-screen RSVP form, opened by any RsvpButton. Sends replies to /api/rsvp. */
+/**
+ * The full-screen RSVP form, opened by any RsvpButton. Each invitation goes to a family, so the
+ * form asks yes/no first, then how many people are coming, then one name row per person (the first
+ * row is the person replying). Declining asks only for the replier's name. Sends to /api/rsvp.
+ */
 export function RsvpDialog({ language, copy }: { language: Language; copy: RsvpFormCopy }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const ids = useId();
   const [status, setStatus] = useState<Status>("editing");
   const [error, setError] = useState<string | null>(null);
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
   const [attending, setAttending] = useState<Attending>(null);
-  const [partySize, setPartySize] = useState(1);
-  const [guests, setGuests] = useState<GuestName[]>([]);
+  const [people, setPeople] = useState<GuestName[]>([emptyPerson()]);
   const [contact, setContact] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
 
+  const partySize = attending === "yes" ? people.length : 1;
+  const visiblePeople = people.slice(0, partySize);
+
   const reset = () => {
     setStatus("editing");
     setError(null);
-    setFirstName("");
-    setLastName("");
     setAttending(null);
-    setPartySize(1);
-    setGuests([]);
+    setPeople([emptyPerson()]);
     setContact("");
     setMessage("");
     setWebsite("");
@@ -50,20 +51,18 @@ export function RsvpDialog({ language, copy }: { language: Language; copy: RsvpF
 
   const changePartySize = (next: number) => {
     const size = Math.min(MAX_PARTY_SIZE, Math.max(1, next));
-    setPartySize(size);
-    setGuests((current) =>
-      Array.from({ length: size - 1 }, (_, i) => current[i] ?? emptyGuest()),
-    );
+    setPeople((current) => Array.from({ length: size }, (_, i) => current[i] ?? emptyPerson()));
   };
 
-  const updateGuest = (index: number, field: keyof GuestName, value: string) => {
-    setGuests((current) => current.map((g, i) => (i === index ? { ...g, [field]: value } : g)));
+  const updatePerson = (index: number, field: keyof GuestName, value: string) => {
+    setPeople((current) => current.map((p, i) => (i === index ? { ...p, [field]: value } : p)));
   };
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (status === "sending") return;
-    if (!attending || (!firstName.trim() && !lastName.trim())) {
+    const replier = people[0];
+    if (!attending || (!replier.firstName.trim() && !replier.lastName.trim())) {
       setError(copy.missingFields);
       return;
     }
@@ -75,11 +74,11 @@ export function RsvpDialog({ language, copy }: { language: Language; copy: RsvpF
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           language,
-          firstName,
-          lastName,
+          firstName: replier.firstName,
+          lastName: replier.lastName,
           attending,
           partySize: attending === "yes" ? partySize : 0,
-          guests: attending === "yes" ? guests : [],
+          guests: attending === "yes" ? visiblePeople.slice(1) : [],
           contact,
           message,
           website,
@@ -94,13 +93,10 @@ export function RsvpDialog({ language, copy }: { language: Language; copy: RsvpF
   };
 
   // Vietnamese names are written family name first.
-  const nameFields: Array<{ key: "firstName" | "lastName"; label: string; autoComplete: string }> = [
-    { key: "firstName", label: copy.firstName, autoComplete: "given-name" },
-    { key: "lastName", label: copy.lastName, autoComplete: "family-name" },
-  ];
-  if (copy.familyNameFirst) nameFields.reverse();
-  const nameValue = { firstName, lastName };
-  const setName = { firstName: setFirstName, lastName: setLastName };
+  const nameOrder = copy.familyNameFirst
+    ? (["lastName", "firstName"] as const)
+    : (["firstName", "lastName"] as const);
+  const fieldLabel = (field: keyof GuestName) => (field === "firstName" ? copy.firstName : copy.lastName);
 
   const titleId = `${ids}-title`;
   const choiceClass = (selected: boolean) =>
@@ -159,25 +155,6 @@ export function RsvpDialog({ language, copy }: { language: Language; copy: RsvpF
             <p className="m-0 text-[15px] leading-relaxed">{copy.intro}</p>
 
             <fieldset className="mt-6 border-0 p-0">
-              <legend className={labelClass}>{copy.nameLabel}</legend>
-              <div className="mt-2 grid grid-cols-2 gap-2.5">
-                {nameFields.map((field) => (
-                  <input
-                    key={field.key}
-                    type="text"
-                    name={field.key}
-                    autoComplete={field.autoComplete}
-                    aria-label={field.label}
-                    placeholder={field.label}
-                    value={nameValue[field.key]}
-                    onChange={(e) => setName[field.key](e.target.value)}
-                    className={inputClass}
-                  />
-                ))}
-              </div>
-            </fieldset>
-
-            <fieldset className="mt-6 border-0 p-0">
               <legend className={labelClass}>{copy.attendQuestion}</legend>
               <div className="mt-2.5 flex flex-col gap-2.5">
                 {(["yes", "no"] as const).map((value) => (
@@ -214,7 +191,10 @@ export function RsvpDialog({ language, copy }: { language: Language; copy: RsvpF
                   >
                     −
                   </button>
-                  <output aria-live="polite" className="min-w-8 text-center font-display text-[28px] text-plum [font-variant-numeric:lining-nums]">
+                  <output
+                    aria-live="polite"
+                    className="min-w-8 text-center font-display text-[28px] text-plum [font-variant-numeric:lining-nums]"
+                  >
                     {partySize}
                   </output>
                   <button
@@ -227,36 +207,35 @@ export function RsvpDialog({ language, copy }: { language: Language; copy: RsvpF
                     +
                   </button>
                 </div>
-
-                {guests.map((guest, index) => {
-                  const label = `${copy.guest} ${index + 2}`;
-                  const fields = copy.familyNameFirst
-                    ? (["lastName", "firstName"] as const)
-                    : (["firstName", "lastName"] as const);
-                  return (
-                    <fieldset key={index} className="mt-5 border-0 p-0">
-                      <legend className={labelClass}>{label}</legend>
-                      <div className="mt-2 grid grid-cols-2 gap-2.5">
-                        {fields.map((field) => {
-                          const fieldLabel = field === "firstName" ? copy.firstName : copy.lastName;
-                          return (
-                            <input
-                              key={field}
-                              type="text"
-                              aria-label={`${label} – ${fieldLabel}`}
-                              placeholder={fieldLabel}
-                              value={guest[field]}
-                              onChange={(e) => updateGuest(index, field, e.target.value)}
-                              className={inputClass}
-                            />
-                          );
-                        })}
-                      </div>
-                    </fieldset>
-                  );
-                })}
               </div>
             )}
+
+            {attending &&
+              visiblePeople.map((person, index) => {
+                const rowLabel = index === 0 ? copy.nameLabel : `${copy.guest} ${index + 1}`;
+                return (
+                  <fieldset key={index} className={`${index === 0 ? "mt-6" : "mt-5"} border-0 p-0`}>
+                    <legend className={labelClass}>{rowLabel}</legend>
+                    <div className="mt-2 grid grid-cols-2 gap-2.5">
+                      {nameOrder.map((field) => (
+                        <input
+                          key={field}
+                          type="text"
+                          name={index === 0 ? field : undefined}
+                          autoComplete={
+                            index === 0 ? (field === "firstName" ? "given-name" : "family-name") : "off"
+                          }
+                          aria-label={index === 0 ? fieldLabel(field) : `${rowLabel} – ${fieldLabel(field)}`}
+                          placeholder={fieldLabel(field)}
+                          value={person[field]}
+                          onChange={(e) => updatePerson(index, field, e.target.value)}
+                          className={inputClass}
+                        />
+                      ))}
+                    </div>
+                  </fieldset>
+                );
+              })}
 
             <label htmlFor={`${ids}-contact`} className={`mt-6 block ${labelClass}`}>
               {copy.contactLabel} <span className="font-normal text-ink-soft">{copy.optional}</span>
