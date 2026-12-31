@@ -4,6 +4,9 @@
  * Saves each RSVP from the wedding website as a new row in this Google Sheet.
  * Paste this whole file into Extensions → Apps Script (replacing what's there),
  * set SECRET below, then Deploy → New deployment → Web app.
+ *
+ * To update it later, paste the new version here, save, then Deploy → Manage deployments →
+ * edit (pencil) → Version: New version → Deploy. The web app URL stays the same.
  */
 
 // Make up a long random password (30+ letters and numbers) and paste it here.
@@ -17,6 +20,7 @@ const HEADERS = [
   'First name',
   'Last name',
   'Attending',
+  'Side',
   'Party size',
   'Other guests (first and last names)',
   'Phone or email',
@@ -42,6 +46,13 @@ function doPost(e) {
     return reply_({ ok: false, error: 'missing_fields' });
   }
 
+  const side = attending === 'Yes'
+    ? (body.side === 'peyton' ? 'Peyton' : body.side === 'liane' ? 'Liane' : '')
+    : '';
+  if (attending === 'Yes' && !side) {
+    return reply_({ ok: false, error: 'missing_fields' });
+  }
+
   const guests = Array.isArray(body.guests) ? body.guests.slice(0, 9) : [];
   const guestNames = attending === 'Yes'
     ? guests
@@ -61,6 +72,7 @@ function doPost(e) {
       first,
       last,
       attending,
+      side,
       partySize,
       guestNames,
       clean_(body.contact, 120),
@@ -81,9 +93,13 @@ function getSheet_() {
   }
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
-    sheet.setFrozenRows(1);
-    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+  } else {
+    // Keeps the header row up to date if columns were added since the sheet was made.
+    const header = sheet.getRange(1, 1, 1, HEADERS.length);
+    if (header.getValues()[0].join('|') !== HEADERS.join('|')) header.setValues([HEADERS]);
   }
+  sheet.setFrozenRows(1);
+  sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
   return sheet;
 }
 

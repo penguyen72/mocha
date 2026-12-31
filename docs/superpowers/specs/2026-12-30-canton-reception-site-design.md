@@ -53,7 +53,9 @@ the right language on the first paint.
 
 - All RSVP buttons open one native `<dialog>` form (client component; the rest of the page stays
   server-rendered).
-- Order: attending yes/no first; if yes, "How many people in your family are coming?" (1–10), then one name row
+- Order: attending yes/no first; if yes, "Whose guest are you?" (Peyton's or Liane's family and
+  friends, required, no "both", since the side they choose is the side of the room they sit on),
+  then "How many people in your family are coming?" (1–10), then one name row
   per person (first row "Your name", then Guest 2, 3…; family name first in Vietnamese); if no, only
   the replier's name. Then optional phone or email, optional message, and a hidden honeypot field.
 - `/api/rsvp` validates and caps everything (`src/lib/rsvp.ts`), silently accepts honeypot

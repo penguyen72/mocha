@@ -7,6 +7,7 @@ const accept = {
   firstName: "  Lan ",
   lastName: "Trần",
   attending: "yes",
+  side: "liane",
   partySize: 3,
   guests: [
     { firstName: "Minh", lastName: "Trần" },
@@ -25,6 +26,7 @@ describe("parseRsvp", () => {
         firstName: "Lan",
         lastName: "Trần",
         attending: "yes",
+        side: "liane",
         partySize: 3,
         guests: [
           { firstName: "Minh", lastName: "Trần" },
@@ -58,9 +60,16 @@ describe("parseRsvp", () => {
     expect(parseRsvp([accept])).toEqual({ ok: false, error: "invalid" });
   });
 
-  it("drops party details when declining", () => {
+  it("drops party details and the side when declining", () => {
     const result = parseRsvp({ ...accept, attending: "no" });
-    expect(result).toMatchObject({ ok: true, rsvp: { partySize: 0, guests: [] } });
+    expect(result).toMatchObject({ ok: true, rsvp: { side: "", partySize: 0, guests: [] } });
+    expect(parseRsvp({ ...accept, attending: "no", side: undefined })).toMatchObject({ ok: true });
+  });
+
+  it("requires Peyton's or Liane's side when attending", () => {
+    expect(parseRsvp({ ...accept, side: "peyton" })).toMatchObject({ ok: true, rsvp: { side: "peyton" } });
+    expect(parseRsvp({ ...accept, side: undefined })).toEqual({ ok: false, error: "missing_fields" });
+    expect(parseRsvp({ ...accept, side: "both" })).toEqual({ ok: false, error: "missing_fields" });
   });
 
   it("keeps party size between 1 and the maximum, and guests within it", () => {

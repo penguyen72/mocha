@@ -4,11 +4,21 @@ export const MAX_PARTY_SIZE = 10;
 
 export type GuestName = { firstName: string; lastName: string };
 
+/** Whose guest the party is, which decides the side of the room they sit on. */
+export const SIDES = ["peyton", "liane"] as const;
+export type Side = (typeof SIDES)[number];
+
+export function isSide(value: unknown): value is Side {
+  return typeof value === "string" && (SIDES as readonly string[]).includes(value);
+}
+
 export type Rsvp = {
   language: Language;
   firstName: string;
   lastName: string;
   attending: "yes" | "no";
+  /** Whose guest the party is; required when attending, empty when declining. */
+  side: Side | "";
   /** Everyone coming, including the person replying; 0 when declining. */
   partySize: number;
   /** The other people in the party (partySize − 1 entries at most); empty when declining. */
@@ -44,9 +54,12 @@ export function parseRsvp(body: unknown): RsvpParseResult {
   const lastName = text(input.lastName, 80);
   if (!attending || (!firstName && !lastName)) return { ok: false, error: "missing_fields" };
 
+  let side: Side | "" = "";
   let partySize = 0;
   let guests: GuestName[] = [];
   if (attending === "yes") {
+    if (!isSide(input.side)) return { ok: false, error: "missing_fields" };
+    side = input.side;
     const requested = Math.trunc(Number(input.partySize));
     partySize = Number.isFinite(requested)
       ? Math.min(MAX_PARTY_SIZE, Math.max(1, requested))
@@ -68,6 +81,7 @@ export function parseRsvp(body: unknown): RsvpParseResult {
       firstName,
       lastName,
       attending,
+      side,
       partySize,
       guests,
       contact: text(input.contact, 120),

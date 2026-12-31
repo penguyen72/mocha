@@ -36,7 +36,8 @@ RSVPs are saved by a small Apps Script attached to a Google Sheet the couple own
    - `RSVP_SHEET_URL`: the web app URL from step 3
    - `RSVP_SHEET_SECRET`: the same password as in the script
 
-Each reply becomes one row: submitted time, language, first and last name, attending, party size,
+Each reply becomes one row: submitted time, language, first and last name, attending,
+side (Peyton or Liane, for seating), party size,
 the other guests' names, phone or email, and message. Until both variables are set, the form shows
 a "didn't go through" message and nothing is saved.
 

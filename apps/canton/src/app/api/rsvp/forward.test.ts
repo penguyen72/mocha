@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { forwardRsvp } from "./forward";
 
-const reply = { language: "en", firstName: "Lan", lastName: "Tran", attending: "yes", partySize: 2, guests: [{ firstName: "Minh", lastName: "Tran" }] };
+const reply = { language: "en", firstName: "Lan", lastName: "Tran", attending: "yes", side: "peyton", partySize: 2, guests: [{ firstName: "Minh", lastName: "Tran" }] };
 const config = (fetchImpl: typeof fetch) => ({ sheetUrl: "https://script.example/exec", secret: "s3cret", fetchImpl });
 const sheetReplies = (body: unknown, status = 200) =>
   vi.fn(async () => new Response(JSON.stringify(body), { status })) as unknown as typeof fetch;
@@ -20,6 +20,7 @@ describe("forwardRsvp", () => {
       firstName: "Lan",
       lastName: "Tran",
       attending: "yes",
+      side: "peyton",
       partySize: 2,
       guests: [{ firstName: "Minh", lastName: "Tran" }],
       contact: "",

@@ -32,6 +32,11 @@ export type RsvpFormCopy = {
   attendQuestion: string;
   yes: string;
   no: string;
+  sideQuestion: string;
+  sideHelp: string;
+  sidePeyton: string;
+  sideLiane: string;
+  sideMissing: string;
   countLabel: string;
   countHelp: string;
   fewer: string;
@@ -164,6 +169,11 @@ const en: SiteCopy = {
     attendQuestion: "Will you be joining us?",
     yes: "Joyfully accepts",
     no: "Regretfully declines",
+    sideQuestion: "Whose guest are you?",
+    sideHelp: "This helps us seat you with the right family.",
+    sidePeyton: "Peyton’s family and friends",
+    sideLiane: "Liane’s family and friends",
+    sideMissing: "Please let us know whose guest you are.",
     countLabel: "How many people in your family are coming?",
     countHelp: "Count everyone who is coming, including you and any kids. Then add each person’s name below.",
     fewer: "Fewer guests",
@@ -251,6 +261,11 @@ const vi: SiteCopy = {
     attendQuestion: "Quý khách có đến dự không?",
     yes: "Rất vui được đến dự",
     no: "Rất tiếc không thể đến",
+    sideQuestion: "Quý khách là khách của nhà nào?",
+    sideHelp: "Để chúng tôi sắp xếp chỗ ngồi cho quý khách.",
+    sidePeyton: "Gia đình và bạn bè của Peyton",
+    sideLiane: "Gia đình và bạn bè của Liane",
+    sideMissing: "Vui lòng cho biết quý khách là khách của nhà nào.",
     countLabel: "Gia đình quý khách có bao nhiêu người đến dự?",
     countHelp: "Xin tính cả quý khách và tất cả những người đi cùng, kể cả trẻ em. Sau đó ghi họ tên từng người bên dưới.",
     fewer: "Bớt một khách",
