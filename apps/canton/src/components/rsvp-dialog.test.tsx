@@ -30,6 +30,11 @@ describe("RsvpDialog", () => {
     expect(dialog.open).toBe(true);
   });
 
+  it("tells guests up front that one reply covers their whole party", () => {
+    renderForm();
+    expect(screen.getByText(/One reply covers everyone in your party/)).toBeInTheDocument();
+  });
+
   it("asks for a name and an answer before sending", async () => {
     const user = userEvent.setup();
     const fetchMock = vi.fn();
@@ -58,6 +63,7 @@ describe("RsvpDialog", () => {
     await user.type(within(guest2).getByRole("textbox", { name: "Guest 2 – First name", hidden: true }), "Minh");
     await user.type(within(guest2).getByRole("textbox", { name: "Guest 2 – Last name", hidden: true }), "Tran");
     expect(screen.getByRole("group", { name: "Guest 3", hidden: true })).toBeInTheDocument();
+    expect(screen.getByText("How many people in your party?")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Send RSVP", hidden: true }));
 

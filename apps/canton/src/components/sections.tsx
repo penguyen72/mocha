@@ -251,18 +251,19 @@ export function Reminder({ copy }: { copy: SiteCopy }) {
 
 export function SiteFooter({ copy }: { copy: SiteCopy }) {
   return (
-    <footer className="bg-tint px-7 pt-14 pb-12 text-center">
+    <footer className="bg-tint px-7 pt-12 pb-12 text-center">
+      <p className="mx-auto mt-0 mb-0 flex max-w-[300px] items-start justify-center gap-2 text-sm leading-normal">
+        <ChatIcon className="mt-px flex-none text-rose" />
+        <span>{copy.questions}</span>
+      </p>
+      <span aria-hidden="true" className="mx-auto mt-9 mb-8 block h-px w-10 bg-chip" />
       <svg width="120" height="80" viewBox="0 0 130 90" className="mx-auto block" aria-hidden="true">
         <use href="#art-sprig" transform="translate(8 6)" />
       </svg>
       <p className="mx-auto mt-[18px] mb-0 max-w-[300px] font-display text-[17px] leading-relaxed italic">
         {copy.closing}
       </p>
-      <div className="mx-auto mt-[22px] flex max-w-[320px] items-start gap-2.5 rounded-2xl bg-white px-4 py-3.5 text-left">
-        <ChatIcon className="mt-px flex-none text-rose" />
-        <p className="m-0 text-sm leading-normal">{copy.questions}</p>
-      </div>
-      <p className="mt-[22px] mb-0 font-display text-xl text-plum">
+      <p className="mt-4 mb-0 font-display text-xl text-plum">
         Peyton <span className="font-amp text-amp italic">&amp;</span> Liane
       </p>
       <p className="mt-1.5 mb-0 text-[13px] tracking-[0.08em] text-ink-soft">{copy.footerDate}</p>

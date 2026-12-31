@@ -17,8 +17,8 @@ the first and most obvious thing to do.
   Duluth, Georgia.
 - Saturday, November 6, 2027. 6:00 PM arrival, cocktail hour and photos with the couple;
   7:00 PM reception begins; 7:30 PM dinner. The invitation says "six o'clock".
-- RSVP by September 1, 2027. Kids and plus-ones are welcome; every guest's first and last name is
-  needed.
+- RSVP by September 1, 2027. Each invitation goes to a family: one reply covers everyone in the
+  party who is coming, kids included, with every person's first and last name.
 - Formal attire, any color except white or cream. Monetary gifts; a card box at the reception.
 - Questions go to Peyton, Liane, or their parents (no phone numbers on the site).
 - Not included by decision: lodging, parking, visa-letter note, wedding party, FAQ.
@@ -29,7 +29,7 @@ One long page, no tabs or hidden sections, max width 520 px, centered on larger 
 
 1. Sticky header: P & L monogram, outlined RSVP button, English | Tiếng Việt switch.
 2. RSVP hero (blush): names, date, link to the other language, white RSVP card with the deadline,
-   "kids and plus-ones are welcome", the main RSVP button and days left to reply.
+   "please reply once for everyone in your party", the main RSVP button and days left to reply.
 3. Families (white): both names with "Son of / Daughter of" (Nhà Trai / Nhà Gái with Ông / Bà in
    Vietnamese) and parents.
 4. The reception (tint): date and time with a countdown and Add to calendar, venue with Google and
