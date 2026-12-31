@@ -36,9 +36,10 @@ RSVPs are saved by a small Apps Script attached to a Google Sheet the couple own
    - `RSVP_SHEET_URL`: the web app URL from step 3
    - `RSVP_SHEET_SECRET`: the same password as in the script
 
-Each reply becomes one row: submitted time, language, first and last name, attending,
-side (Peyton or Liane, for seating), party size,
-the other guests' names, phone or email, and message. Until both variables are set, the form shows
+Each guest becomes one row, so the rows add up to the head count. Everyone in the same reply
+shares a Party # and the name of the person who replied (for seating families together), plus
+the side (Peyton or Liane). Phone, message and party size go on the first row of each party. A
+Summary tab totals guests coming, each side, and families who replied. Until both variables are set, the form shows
 a "didn't go through" message and nothing is saved.
 
 If you change the script later, use **Deploy → Manage deployments → Edit → New version** so the
