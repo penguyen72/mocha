@@ -176,8 +176,6 @@ export function Reception({
 }
 
 export function Attire({ copy }: { copy: SiteCopy }) {
-  const welcome = ["#E8B4BE", "#A9BFA0", "#3F4D6B", "#6F3F4C"];
-  const avoid = ["#FFFFFF", "#F3EAD8"];
   return (
     <section id="attire" aria-labelledby="attire-title" className="bg-white px-7 py-12 text-center">
       <Blossom className="mx-auto" />
@@ -186,29 +184,22 @@ export function Attire({ copy }: { copy: SiteCopy }) {
       </h2>
       <p className="mt-4 mb-0 text-xs font-medium tracking-[0.24em] uppercase text-plum">{copy.attireKind}</p>
       <p className="mx-auto mt-2.5 mb-0 max-w-[320px] text-[15px] leading-relaxed">{copy.attireText}</p>
-      <div className="mt-6 flex justify-center gap-7">
-        <div className="flex flex-col items-center gap-2">
-          <div className="flex gap-1.5" aria-hidden="true">
-            {welcome.map((color) => (
-              <span key={color} className="size-[22px] rounded-full" style={{ background: color }} />
-            ))}
-          </div>
-          <p className="m-0 text-xs">{copy.attireYes}</p>
-        </div>
-        <div className="flex flex-col items-center gap-2">
-          <div className="flex gap-1.5" aria-hidden="true">
-            {avoid.map((color) => (
+      <div className="mt-6 flex flex-col items-center gap-3">
+        <p className="m-0 text-xs font-medium tracking-[0.18em] uppercase text-plum">{copy.attireNo}</p>
+        <ul className="m-0 flex list-none justify-center gap-6 p-0">
+          {copy.attireAvoid.map(({ name, color }) => (
+            <li key={name} className="flex flex-col items-center gap-1.5">
               <span
-                key={color}
-                className="size-[22px] rounded-full border border-[#D9C9CC]"
+                aria-hidden="true"
+                className="size-[26px] rounded-full border border-[#D9C9CC]"
                 style={{
                   background: `linear-gradient(135deg, ${color} 46%, #B9838E 46%, #B9838E 54%, ${color} 54%)`,
                 }}
               />
-            ))}
-          </div>
-          <p className="m-0 text-xs">{copy.attireNo}</p>
-        </div>
+              <span className="text-xs">{name}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

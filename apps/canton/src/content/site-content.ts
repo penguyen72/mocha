@@ -87,8 +87,8 @@ export type SiteCopy = {
   attireTitle: string;
   attireKind: string;
   attireText: string;
-  attireYes: string;
   attireNo: string;
+  attireAvoid: { name: string; color: string }[];
   giftsTitle: string;
   giftsLead: string;
   giftsText: string;
@@ -138,9 +138,12 @@ const en: SiteCopy = {
   ],
   attireTitle: "What to wear",
   attireKind: "Formal attire",
-  attireText: "Any color is welcome, except white or cream.",
-  attireYes: "Welcome",
+  attireText: "Wear any color you like. We only ask that you avoid white and cream.",
   attireNo: "Please avoid",
+  attireAvoid: [
+    { name: "White", color: "#FFFFFF" },
+    { name: "Cream", color: "#F3EAD8" },
+  ],
   giftsTitle: "Gifts",
   giftsLead: "Your presence is the greatest gift of all.",
   giftsText: "If you would like to honor us with a gift, a monetary gift is warmly appreciated.",
@@ -223,8 +226,11 @@ const vi: SiteCopy = {
   attireTitle: "Trang phục",
   attireKind: "Trang phục trang trọng",
   attireText: "Quý khách có thể mặc màu tùy thích, xin vui lòng tránh màu trắng và màu kem.",
-  attireYes: "Nên mặc",
   attireNo: "Xin tránh",
+  attireAvoid: [
+    { name: "Trắng", color: "#FFFFFF" },
+    { name: "Kem", color: "#F3EAD8" },
+  ],
   giftsTitle: "Quà mừng",
   giftsLead: "Sự hiện diện của quý khách là món quà quý giá nhất.",
   giftsText: "Nếu quý khách có nhã ý mừng cưới, chúng tôi xin phép được nhận bằng phong bì.",
