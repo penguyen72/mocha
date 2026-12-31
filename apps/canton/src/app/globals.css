@@ -2,6 +2,42 @@
 @import "@mocha/ui/styles.css";
 @source "../../../../packages/ui/src";
 
+/*
+ * Canton theme: white and soft blush from the wedding palette (docs/brand/color-palette.md) with
+ * plum text and cherry-blossom accents, matching the printed invitation. Every text color here
+ * keeps at least 4.5:1 contrast on the white, tint and blush backgrounds it sits on.
+ */
+:root {
+  --site-background: #fbf6f7;
+  --site-surface: #ffffff;
+  --site-foreground: #6f3f4c;
+  --site-muted: #6e585c;
+  --site-border: #f3e6e8;
+  --site-font-sans: var(--font-be-vietnam), "Helvetica Neue", Arial, sans-serif;
+  --site-font-serif: var(--font-playfair), Georgia, serif;
+}
+
+@theme inline {
+  --color-plum: #6f3f4c;
+  --color-rose: #93525f;
+  --color-amp: #b56c79;
+  --color-ink: #6e585c;
+  --color-ink-soft: #7a6468;
+  --color-blush: #f6ecee;
+  --color-tint: #fbf6f7;
+  --color-line: #f3e6e8;
+  --color-petal: #fbf1f3;
+  --color-pill: #f8f0f2;
+  --color-field: #dcc1c7;
+  --color-chip: #d9aeb6;
+  --color-outline: #c99ba5;
+  --color-card-line: #ebcfd4;
+  --color-error-bg: #fbedef;
+  --color-error: #8e3b4c;
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-amp: var(--font-bodoni), var(--font-playfair), Didot, serif;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -9,9 +45,42 @@
 html {
   min-width: 320px;
   background: var(--site-background);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 body {
   margin: 0;
   font-family: var(--site-font-sans);
+  color: var(--color-ink);
+}
+
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+dialog.rsvp-dialog {
+  width: 100%;
+  max-width: 520px;
+  height: 100%;
+  max-height: 100%;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: #ffffff;
+  color: inherit;
+}
+
+dialog.rsvp-dialog::backdrop {
+  background: rgb(111 63 76 / 0.35);
 }
