@@ -4,7 +4,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 
 import type { RsvpFormCopy } from "@/content/site-content";
 import type { Language } from "@/lib/language";
-import { MAX_PARTY_SIZE, type GuestName } from "@/lib/rsvp";
+import { MAX_PARTY_SIZE, SIDES, type GuestName, type Side } from "@/lib/rsvp";
 
 import { CloseIcon } from "./art";
 import { RSVP_DIALOG_ID } from "./rsvp-button";
@@ -20,8 +20,8 @@ const emptyPerson = (): GuestName => ({ firstName: "", lastName: "" });
 
 /**
  * The full-screen RSVP form, opened by any RsvpButton. Each invitation goes to a family, so the
- * form asks yes/no first, then how many people are coming, then one name row per person (the first
- * row is the person replying). Declining asks only for the replier's name. Sends to /api/rsvp.
+ * form asks yes/no first, then whose guest they are (which side of the room they sit on), then how
+ * many people are coming, then one name row per person (the first row is the person replying). Declining asks only for the replier's name. Sends to /api/rsvp.
  */
 export function RsvpDialog({ language, copy }: { language: Language; copy: RsvpFormCopy }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -29,6 +29,7 @@ export function RsvpDialog({ language, copy }: { language: Language; copy: RsvpF
   const [status, setStatus] = useState<Status>("editing");
   const [error, setError] = useState<string | null>(null);
   const [attending, setAttending] = useState<Attending>(null);
+  const [side, setSide] = useState<Side | null>(null);
   const [people, setPeople] = useState<GuestName[]>([emptyPerson()]);
   const [contact, setContact] = useState("");
   const [message, setMessage] = useState("");
@@ -41,6 +42,7 @@ export function RsvpDialog({ language, copy }: { language: Language; copy: RsvpF
     setStatus("editing");
     setError(null);
     setAttending(null);
+    setSide(null);
     setPeople([emptyPerson()]);
     setContact("");
     setMessage("");
@@ -66,6 +68,10 @@ export function RsvpDialog({ language, copy }: { language: Language; copy: RsvpF
       setError(copy.missingFields);
       return;
     }
+    if (attending === "yes" && !side) {
+      setError(copy.sideMissing);
+      return;
+    }
     setError(null);
     setStatus("sending");
     try {
@@ -77,6 +83,7 @@ export function RsvpDialog({ language, copy }: { language: Language; copy: RsvpF
           firstName: replier.firstName,
           lastName: replier.lastName,
           attending,
+          side: attending === "yes" ? side : "",
           partySize: attending === "yes" ? partySize : 0,
           guests: attending === "yes" ? visiblePeople.slice(1) : [],
           contact,
@@ -174,6 +181,30 @@ export function RsvpDialog({ language, copy }: { language: Language; copy: RsvpF
                 ))}
               </div>
             </fieldset>
+
+            {attending === "yes" && (
+              <fieldset className="mt-6 border-0 p-0">
+                <legend className={labelClass}>{copy.sideQuestion}</legend>
+                <p className="mt-1 mb-0 text-[13px] leading-normal text-ink-soft">{copy.sideHelp}</p>
+                <div className="mt-2.5 flex flex-col gap-2.5">
+                  {SIDES.map((value) => (
+                    <button
+                      key={value}
+                      type="button"
+                      aria-pressed={side === value}
+                      onClick={() => {
+                        setSide(value);
+                        setError(null);
+                      }}
+                      className={choiceClass(side === value)}
+                    >
+                      <span className={dotClass(side === value)} aria-hidden="true" />
+                      {value === "peyton" ? copy.sidePeyton : copy.sideLiane}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            )}
 
             {attending === "yes" && (
               <div className="mt-6">

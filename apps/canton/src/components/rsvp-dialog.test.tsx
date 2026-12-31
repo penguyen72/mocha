@@ -65,6 +65,7 @@ describe("RsvpDialog", () => {
 
     await user.click(screen.getByRole("button", { name: "Joyfully accepts", hidden: true }));
     expect(screen.getByText("How many people in your family are coming?")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Liane’s family and friends", hidden: true }));
     expect(screen.getByRole("group", { name: "Your name", hidden: true })).toBeInTheDocument();
     expect(screen.queryByRole("group", { name: "Guest 2", hidden: true })).not.toBeInTheDocument();
 
@@ -87,6 +88,7 @@ describe("RsvpDialog", () => {
       firstName: "Lan",
       lastName: "Tran",
       attending: "yes",
+      side: "liane",
       partySize: 3,
       guests: [
         { firstName: "Minh", lastName: "Tran" },
@@ -94,6 +96,32 @@ describe("RsvpDialog", () => {
       ],
     });
     expect(await screen.findByRole("status", { hidden: true })).toHaveTextContent("Thank you!");
+  });
+
+  it("asks whose guest they are when accepting, with just the two families", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    renderForm();
+    expect(screen.queryByText("Whose guest are you?")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Joyfully accepts", hidden: true }));
+    const sideGroup = screen.getByRole("group", { name: "Whose guest are you?", hidden: true });
+    expect(within(sideGroup).getAllByRole("button", { hidden: true }).map((b) => b.textContent)).toEqual([
+      "Peyton’s family and friends",
+      "Liane’s family and friends",
+    ]);
+
+    await user.type(screen.getByRole("textbox", { name: "First name", hidden: true }), "Lan");
+    await user.click(screen.getByRole("button", { name: "Send RSVP", hidden: true }));
+    expect(screen.getByRole("alert", { hidden: true })).toHaveTextContent("Please let us know whose guest you are.");
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await user.click(within(sideGroup).getByRole("button", { name: "Peyton’s family and friends", hidden: true }));
+    expect(within(sideGroup).getByRole("button", { name: "Peyton’s family and friends", hidden: true })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.queryByRole("alert", { hidden: true })).not.toBeInTheDocument();
   });
 
   it("removes name rows when the count goes down", async () => {
@@ -116,11 +144,12 @@ describe("RsvpDialog", () => {
     await user.click(screen.getByRole("button", { name: "More guests", hidden: true }));
     await user.click(screen.getByRole("button", { name: "Regretfully declines", hidden: true }));
     expect(screen.queryByText("How many people in your family are coming?")).not.toBeInTheDocument();
+    expect(screen.queryByText("Whose guest are you?")).not.toBeInTheDocument();
     expect(screen.queryByRole("group", { name: "Guest 2", hidden: true })).not.toBeInTheDocument();
 
     await user.type(screen.getByRole("textbox", { name: "First name", hidden: true }), "Bo");
     await user.click(screen.getByRole("button", { name: "Send RSVP", hidden: true }));
-    expect(sentBody(fetchMock)).toMatchObject({ firstName: "Bo", attending: "no", partySize: 0, guests: [] });
+    expect(sentBody(fetchMock)).toMatchObject({ firstName: "Bo", attending: "no", side: "", partySize: 0, guests: [] });
     expect(await screen.findByRole("status", { hidden: true })).toHaveTextContent("Thank you for letting us know");
   });
 
@@ -129,6 +158,7 @@ describe("RsvpDialog", () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 502 })));
     renderForm();
     await user.click(screen.getByRole("button", { name: "Joyfully accepts", hidden: true }));
+    await user.click(screen.getByRole("button", { name: "Peyton’s family and friends", hidden: true }));
     await user.type(screen.getByRole("textbox", { name: "First name", hidden: true }), "Lan");
     await user.click(screen.getByRole("button", { name: "Send RSVP", hidden: true }));
     expect(await screen.findByRole("alert", { hidden: true })).toHaveTextContent("didn’t go through");
